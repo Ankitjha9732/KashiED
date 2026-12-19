@@ -121,20 +121,20 @@ export const contactDetails: {
     {
       icon: 'mail',
       label: 'Email',
-      value: 'hello@kashied.com',
-      href: 'mailto:hello@kashied.com',
+      value: 'studywithkashied@gmail.com',
+      href: 'mailto:studywithkashied@gmail.com',
     },
     {
       icon: 'phone',
       label: 'Phone',
-      value: '+91 98765 43210',
-      href: 'tel:+919876543210',
+      value: '+91 9289729930',
+      href: 'tel:+919289729930',
     },
-    { icon: 'location', label: 'Location', value: 'Varanasi, Uttar Pradesh, India' },
+    { icon: 'location', label: 'Location', value: 'Delhi' },
     { icon: 'hours', label: 'Hours', value: 'Mon–Sat, 10:00–18:00 IST' },
   ],
   whatsapp: {
     label: 'Chat on WhatsApp',
-    href: 'https://wa.me/919876543210',
+    href: 'https://wa.me/919289729930',
   },
 }
