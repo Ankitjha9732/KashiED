@@ -1,0 +1,439 @@
+:root {
+  --glass-ink: #111827;
+  --glass-slate: #4b5563;
+  --glass-label: #6b7280;
+}
+
+/* ---------------------------------------------------------------- */
+/* Card                                                             */
+/* ---------------------------------------------------------------- */
+
+.glass-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 36px;
+  padding: 32px;
+  background-color: rgba(226, 232, 240, 0.18);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 20px 40px rgba(15, 23, 42, 0.1),
+    0 2px 6px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.04),
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.06),
+    inset 0 0 30px rgba(255, 255, 255, 0.6);
+  transition:
+    transform 350ms ease-out,
+    box-shadow 350ms ease-out,
+    opacity 250ms ease-out;
+}
+
+/* Curved specular glare across the top-left. */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0) 45%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 95% 80% at 0% 0%,
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    ellipse 95% 80% at 0% 0%,
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+/* Refractive lens rim. */
+.glass-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0.2) 40%,
+    rgba(255, 255, 255, 0.75)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Cursor spotlight. */
+.glass-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0) 65%
+  );
+  transition: opacity 300ms ease-out;
+  pointer-events: none;
+}
+
+.glass-card.is-hovering .glass-spot {
+  opacity: 1;
+}
+
+.glass-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Tiles, icon tile, pills                                          */
+/* ---------------------------------------------------------------- */
+
+.glass-tile {
+  position: relative;
+  border-radius: 22px;
+  padding: 16px 18px;
+  background-color: rgba(226, 232, 240, 0.12);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid #fff;
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.06),
+    inset 0 1px 1px #fff;
+}
+
+.glass-icon-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 18px;
+}
+
+.glass-icon-tile svg {
+  color: var(--glass-ink);
+}
+
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--glass-ink);
+  background-color: rgba(255, 255, 255, 0.3);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.2)
+  );
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    inset 0 1px 1px #fff;
+}
+
+/* ---------------------------------------------------------------- */
+/* Type                                                             */
+/* ---------------------------------------------------------------- */
+
+.glass-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(44px, 5vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--glass-ink);
+}
+
+.glass-meta {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--glass-slate);
+}
+
+.glass-subtitle {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--glass-slate);
+}
+
+.glass-desc {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--glass-slate);
+}
+
+.glass-tile-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--glass-label);
+}
+
+.glass-tile-value {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--glass-ink);
+}
+
+/* ---------------------------------------------------------------- */
+/* Interaction                                                      */
+/* ---------------------------------------------------------------- */
+
+.glass-option {
+  height: 100%;
+  cursor: pointer;
+  outline: none;
+  will-change: transform;
+}
+
+.glass-option.is-hovering,
+.glass-option.is-selected {
+  box-shadow:
+    0 28px 56px rgba(15, 23, 42, 0.14),
+    0 4px 10px rgba(15, 23, 42, 0.09),
+    0 0 0 1px rgba(15, 23, 42, 0.04),
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.06),
+    inset 0 0 30px rgba(255, 255, 255, 0.6);
+}
+
+.glass-option.is-hovering {
+  transform: translateY(-6px);
+}
+
+.glass-option.is-selected {
+  transform: translateY(-6px);
+}
+
+.glass-option.is-selected .glass-rim {
+  padding: 3px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0.55) 40%,
+    rgba(255, 255, 255, 1)
+  );
+}
+
+.glass-option.is-dimmed {
+  opacity: 0.75;
+  transform: scale(0.985);
+}
+
+.glass-option.is-dimmed.is-hovering {
+  transform: translateY(-6px) scale(0.985);
+}
+
+.glass-option:focus-visible {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 3px;
+}
+
+.glass-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: var(--glass-ink);
+  color: #fff;
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.18),
+    0 0 0 2px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.glass-enter:focus-visible {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Student hub path cards                                           */
+/* ---------------------------------------------------------------- */
+
+.student-path-link:focus-visible .glass-option {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 3px;
+}
+
+.student-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.32);
+  background-image: none;
+  color: var(--glass-ink);
+  transition:
+    background-color 300ms ease-out,
+    color 300ms ease-out;
+}
+
+.student-arrow svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 300ms ease-out;
+}
+
+.student-path-link:focus-visible .student-arrow {
+  background-color: var(--glass-ink);
+  color: #fff;
+}
+
+.student-path-link:focus-visible .student-arrow svg {
+  transform: rotate(45deg);
+}
+
+.student-illustration-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 160px;
+  padding: 0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .student-path-link:hover .student-arrow {
+    background-color: var(--glass-ink);
+    color: #fff;
+  }
+
+  .student-path-link:hover .student-arrow svg {
+    transform: rotate(45deg);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Responsive / fallbacks                                           */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .glass-card {
+    padding: 24px;
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass-card,
+  .glass-tile,
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-card,
+  .glass-tile,
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .glass-option {
+    transition: none;
+  }
+
+  .glass-option,
+  .glass-option.is-hovering,
+  .glass-option.is-selected,
+  .glass-option.is-dimmed,
+  .glass-option.is-dimmed.is-hovering {
+    transform: none;
+  }
+
+  .glass-rim {
+    filter: none !important;
+  }
+
+  .glass-spot {
+    display: none;
+  }
+
+  .student-arrow,
+  .student-arrow svg {
+    transition: none;
+  }
+
+  .student-path-link:hover .student-arrow svg,
+  .student-path-link:focus-visible .student-arrow svg {
+    transform: none;
+  }
+}

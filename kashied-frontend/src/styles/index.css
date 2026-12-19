@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  /* KashiED palette */
+  --color-navy: #12244d;
+  --color-azure: #3e7bfa;
+  --color-cyan: #22b8cf;
+  --color-bg: #f4f7fb;
+  --color-card: #ffffff;
+  --color-line: #dde4ef;
+  --color-ink: #101a2e;
+  --color-slate: #5a6b85;
+  --color-tint-blue: #e6eeff;
+  --color-tint-purple: #eee8ff;
+  --color-tint-cyan: #e0f7fa;
+  --color-track: #eef2f8;
+  --color-azure-deep: #2a5fd6;
+  --color-purple: #6d4fd8;
+  --color-teal: #0d7480;
+  --color-tint-azure: #eef3ff;
+  --color-green: #1fa971;
+  --color-amber: #f59e0b;
+
+  /* Course dashboard (minimal monochrome) */
+  --color-dash-bg: #f8fafc;
+  --color-dash-sidebar: #f3f5f8;
+  --color-dash-line: #e5e9f0;
+
+  /* Marketing footer (light) */
+  --color-footer-bg: #f8fafc;
+  --color-footer-line: #e5e9f0;
+  --color-dash-line-strong: #c9d1de;
+  --color-dash-input: #eef1f6;
+  --color-dash-selected: #f1f4f8;
+  --color-dash-muted: #8a97ab;
+  --color-dash-error: #b42318;
+  --font-sora: "Sora", system-ui, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+  --shadow-dash-card: 0 1px 2px rgba(16, 26, 46, 0.04);
+  --shadow-dash-dialog: 0 12px 32px rgba(16, 26, 46, 0.12);
+
+  /* Reference palette (not active — kept for future reference)
+  --color-lime: #c6f68d;
+  --color-orange: #ff9a62;
+  --color-light-blue: #b8d4f1;
+  --color-forest: #2f5d50;
+  */
+
+  /* shadcn / 21st.dev token mapping */
+  --color-background: #f4f7fb;
+  --color-foreground: #101a2e;
+  --color-card-foreground: #101a2e;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #101a2e;
+  --color-primary: #3e7bfa;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e6eeff;
+  --color-secondary-foreground: #12244d;
+  --color-muted: #e6eeff;
+  --color-muted-foreground: #5a6b85;
+  --color-accent: #e6eeff;
+  --color-accent-foreground: #12244d;
+  --color-border: #dde4ef;
+  --color-input: #dde4ef;
+  --color-ring: #22b8cf;
+
+  --font-display: "General Sans", "Satoshi", system-ui, sans-serif;
+  --font-body: "Satoshi", system-ui, sans-serif;
+
+  --animate-float: float 12s ease-in-out infinite;
+  --animate-accent-float: accent-float 3s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, -16px, 0) scale(1.04);
+    }
+  }
+
+  @keyframes accent-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .banner-mesh {
+    background-color: var(--color-tint-blue);
+    background-image:
+      radial-gradient(90% 140% at 0% 0%, var(--color-tint-cyan) 0%, transparent 58%),
+      radial-gradient(80% 150% at 100% 0%, var(--color-tint-purple) 0%, transparent 62%),
+      radial-gradient(110% 130% at 62% 120%, var(--color-tint-blue) 0%, transparent 68%);
+  }
+}
+
+@layer components {
+  .footer-focus:focus-visible {
+    outline: 2px solid var(--color-azure);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white font-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-tint-blue);
+    color: var(--color-navy);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
