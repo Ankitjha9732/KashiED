@@ -13,6 +13,7 @@ import ScrollToTop from '@/components/layout/ScrollToTop'
 import { navigationCopy } from '@/data/home'
 import { pageDescriptions, pageTitles } from '@/data/navigation'
 import Contact from '@/pages/Contact'
+import CurriculumCourseView from '@/pages/CurriculumCourseView'
 import CurriculumDashboard from '@/pages/CurriculumDashboard'
 import CurriculumSelect from '@/pages/CurriculumSelect'
 import Features from '@/pages/Features'
@@ -21,13 +22,15 @@ import SchoolEnquiry from '@/pages/SchoolEnquiry'
 import Schools from '@/pages/Schools'
 import Students from '@/pages/Students'
 import UpskillCatalog from '@/pages/UpskillCatalog'
+import UpskillCourseView from '@/pages/UpskillCourseView'
 import UpskillDashboard from '@/pages/UpskillDashboard'
 
 function DocumentMeta() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    document.title = pageTitles[pathname] ?? 'KashiED'
+    const title = pageTitles[pathname]
+    if (title) document.title = title
     const description = pageDescriptions[pathname]
     if (!description) return
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
@@ -72,15 +75,9 @@ function App() {
           <Route path="/contact" element={<Contact />} />
         </Route>
         <Route path="/curriculum/:id" element={<CurriculumDashboard />} />
-        <Route
-          path="/curriculum/:id/:courseId"
-          element={<CurriculumDashboard />}
-        />
+        <Route path="/curriculum/:id/:courseId" element={<CurriculumCourseView />} />
         <Route path="/upskill/dashboard" element={<UpskillDashboard />} />
-        <Route
-          path="/upskill/dashboard/:courseId"
-          element={<UpskillDashboard />}
-        />
+        <Route path="/upskill/dashboard/:courseId" element={<UpskillCourseView />} />
       </Routes>
     </BrowserRouter>
   )

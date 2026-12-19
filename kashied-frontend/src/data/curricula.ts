@@ -1,4 +1,4 @@
-// content to be confirmed by the KashiED team
+// draft outline, content to be confirmed by the KashiED team
 
 import {
   Atom,
@@ -12,7 +12,7 @@ import {
   Sigma,
   TrendingUp,
 } from 'lucide-react'
-import type { Course } from './courses'
+import { withModules, type Course } from './courses'
 
 export type CurriculumIcon = 'box' | 'orbit'
 
@@ -41,6 +41,41 @@ export const curriculumSelectPage = {
   description:
     'Pick the programme you follow so we can open the right course dashboard. You can switch whenever you need to.',
   enterLabel: 'Enter',
+}
+
+const draftAudience: Record<string, string> = {
+  'igcse-mathematics': 'Students preparing for IGCSE Mathematics',
+  'igcse-physics': 'Students preparing for IGCSE Physics',
+  'igcse-chemistry': 'Students preparing for IGCSE Chemistry',
+  'igcse-biology': 'Students preparing for IGCSE Biology',
+  'igcse-english-language': 'Students preparing for IGCSE English Language',
+  'igcse-computer-science': 'Students preparing for IGCSE Computer Science',
+  'igcse-economics': 'Students preparing for IGCSE Economics',
+  'igcse-business-studies': 'Students preparing for IGCSE Business Studies',
+  'igcse-geography': 'Students preparing for IGCSE Geography',
+  'ib-mathematics-aa': 'Students preparing for IB Mathematics AA',
+  'ib-physics': 'Students preparing for IB Physics',
+  'ib-chemistry': 'Students preparing for IB Chemistry',
+  'ib-biology': 'Students preparing for IB Biology',
+  'ib-english-a': 'Students preparing for IB English A',
+  'ib-economics': 'Students preparing for IB Economics',
+  'ib-business-management': 'Students preparing for IB Business Management',
+  'ib-theory-of-knowledge': 'Students preparing for IB Theory of Knowledge',
+  'ib-computer-science': 'Students preparing for IB Computer Science',
+}
+
+const draftLessons: Record<string, Record<string, string[]>> = {
+  'igcse-mathematics': {
+    Number: [
+      'Fractions, decimals and percentages',
+      'Powers and roots',
+      'Ratio and proportion',
+      'Order of operations',
+    ],
+  },
+  'ib-mathematics-aa': {
+    'Number and algebra': ['Sequences and series', 'Exponents and logarithms', 'Binomial theorem'],
+  },
 }
 
 export const curricula: Curriculum[] = [
@@ -184,7 +219,12 @@ export const curricula: Curriculum[] = [
         ],
         icon: Globe,
       },
-    ],
+    ].map((course) =>
+      withModules(
+        { ...course, audience: draftAudience[course.id] },
+        draftLessons[course.id],
+      ),
+    ),
   },
   {
     id: 'ib',
@@ -335,6 +375,11 @@ export const curricula: Curriculum[] = [
         ],
         icon: Code,
       },
-    ],
+    ].map((course) =>
+      withModules(
+        { ...course, audience: draftAudience[course.id] },
+        draftLessons[course.id],
+      ),
+    ),
   },
 ]

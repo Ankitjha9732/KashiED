@@ -1,12 +1,11 @@
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import CourseDashboard from '@/components/dashboard/CourseDashboard'
 import DashboardLayout from '@/components/dashboard/DashboardLayout'
 import { curricula } from '@/data/curricula'
 import { dashboardCopy } from '@/data/dashboard'
 
 function CurriculumDashboard() {
-  const { id, courseId } = useParams()
-  const navigate = useNavigate()
+  const { id } = useParams()
   const curriculum = curricula.find((item) => item.id === id)
 
   if (!curriculum) {
@@ -14,11 +13,6 @@ function CurriculumDashboard() {
   }
 
   const basePath = `/curriculum/${curriculum.id}`
-  const selectedCourse = curriculum.courses.find((course) => course.id === courseId)
-
-  if (courseId && !selectedCourse) {
-    return <Navigate to={basePath} replace />
-  }
 
   return (
     <DashboardLayout contextLabel={curriculum.name} coursesHref={basePath}>
@@ -28,10 +22,7 @@ function CurriculumDashboard() {
         filters={curriculum.levels}
         filterMode="level"
         filterLabel={dashboardCopy.filterByLevel}
-        selectedCourse={selectedCourse}
-        curriculumLabel={curriculum.name}
-        onSelectCourse={(course) => navigate(`${basePath}/${course.id}`)}
-        onCloseCourse={() => navigate(basePath)}
+        courseHref={(course) => `${basePath}/${course.id}`}
       />
     </DashboardLayout>
   )

@@ -1,4 +1,4 @@
-// content to be confirmed by the KashiED team
+// draft outline, content to be confirmed by the KashiED team
 
 export const dashboardCopy = {
   logoAria: 'KashiED home',
@@ -20,10 +20,6 @@ export const dashboardCopy = {
   comingSoon: 'Coming soon',
   viewCourse: 'View course',
   viewCourseLabel: (title: string) => `View course: ${title}`,
-  collapseCourse: (title: string) => `Collapse ${title}`,
-  plannedTopics: 'Planned topics',
-  panelNotice:
-    'This course is in preparation. Lessons, schedule, duration and format will be announced.',
   joinWaitlist: 'Join waitlist',
   clearFilters: 'Clear filters',
   emptyTitle: 'No courses match your search',
@@ -49,4 +45,19 @@ export const dashboardCopy = {
     successBody: (name: string, email: string) =>
       `Thanks, ${name}. We will email ${email} as soon as this course opens.`,
   },
+}
+
+export const courseViewCopy = {
+  back: 'Courses',
+  breadcrumbLabel: 'Breadcrumb',
+  draftCaption: 'Draft',
+  draftNotice:
+    'Preview page. This is a draft outline. Lessons, schedule, duration and format will be announced.',
+  outlineTitle: 'Course outline',
+  lessonCount: (count: number) => `${count} ${count === 1 ? 'lesson' : 'lessons'}`,
+  lessonsToBeAdded: 'Lessons to be added',
+  emptyLessons: 'Lesson titles for this module will be added.',
+  aboutTitle: 'About this course',
+  audienceTitle: 'Who it is for',
+  moreCourses: 'More courses',
 }

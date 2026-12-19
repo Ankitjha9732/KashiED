@@ -1,4 +1,4 @@
-// content to be confirmed by the KashiED team
+// draft outline, content to be confirmed by the KashiED team
 
 import {
   ChartColumn,
@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { buildModules, type Course, type CourseModule } from './courses'
 
 export type SkillCategory = 'Technology' | 'Business' | 'Communication'
 
@@ -25,6 +26,7 @@ export interface SkillCourse {
   imageAlt: string
   status: 'coming-soon'
   icon: LucideIcon
+  modules: CourseModule[]
 }
 
 export const skillCategories: SkillCategory[] = [
@@ -95,8 +97,7 @@ export const upskillCopy = {
   },
 }
 
-// content to be confirmed by the KashiED team
-export const skillCourses: SkillCourse[] = [
+const skillCourseDrafts: Array<Omit<SkillCourse, 'modules'>> = [
   {
     id: 'ai-ml',
     title: 'AI & ML',
@@ -250,3 +251,30 @@ export const skillCourses: SkillCourse[] = [
     status: 'coming-soon',
   },
 ]
+
+const draftLessons: Record<string, Record<string, string[]>> = {
+  'ai-ml': {
+    'How AI and machine learning differ': [
+      'How AI and machine learning differ',
+      'Where AI appears in everyday tools',
+      'How machines learn from examples',
+    ],
+  },
+}
+
+export const skillCourses: SkillCourse[] = skillCourseDrafts.map((course) => ({
+  ...course,
+  modules: buildModules(course.plannedTopics, draftLessons[course.id]),
+}))
+
+export const skillDashboardCourses: Course[] = skillCourses.map((course) => ({
+  id: course.id,
+  title: course.title,
+  group: course.category,
+  level: '',
+  description: course.description,
+  audience: course.audience,
+  plannedTopics: course.plannedTopics,
+  modules: course.modules,
+  icon: course.icon,
+}))

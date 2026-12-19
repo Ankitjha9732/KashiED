@@ -1,9 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, useReducedMotion } from 'framer-motion'
+import { useMemo, useState } from 'react'
 import CourseCard from '@/components/dashboard/CourseCard'
-import CoursePanel from '@/components/dashboard/CoursePanel'
 import TopBar from '@/components/dashboard/TopBar'
-import WaitlistDialog from '@/components/dashboard/WaitlistDialog'
 import { cn } from '@/lib/utils'
 import { dashboardCopy } from '@/data/dashboard'
 import type { Course } from '@/data/courses'
@@ -14,10 +11,7 @@ interface CourseDashboardProps {
   filters: string[]
   filterMode: 'level' | 'group'
   filterLabel: string
-  selectedCourse?: Course
-  curriculumLabel?: string
-  onSelectCourse: (course: Course) => void
-  onCloseCourse: () => void
+  courseHref: (course: Course) => string
 }
 
 const focusRing =
@@ -29,16 +23,10 @@ function CourseDashboard({
   filters,
   filterMode,
   filterLabel,
-  selectedCourse,
-  curriculumLabel,
-  onSelectCourse,
-  onCloseCourse,
+  courseHref,
 }: CourseDashboardProps) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<string | null>(null)
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const panelRef = useRef<HTMLDivElement>(null)
-  const reduceMotion = useReducedMotion()
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase()
@@ -58,17 +46,6 @@ function CourseDashboard({
     setQuery('')
     setFilter(null)
   }
-
-  useEffect(() => {
-    if (!selectedCourse) return
-    const timer = window.setTimeout(() => {
-      panelRef.current?.scrollIntoView({
-        behavior: reduceMotion ? 'auto' : 'smooth',
-        block: 'start',
-      })
-    }, 80)
-    return () => window.clearTimeout(timer)
-  }, [selectedCourse, reduceMotion])
 
   return (
     <>
@@ -115,12 +92,7 @@ function CourseDashboard({
       {visible.length > 0 ? (
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
           {visible.map((course) => (
-            <CourseCard
-              key={course.id}
-              course={course}
-              selected={course.id === selectedCourse?.id}
-              onSelect={() => onSelectCourse(course)}
-            />
+            <CourseCard key={course.id} course={course} to={courseHref(course)} />
           ))}
         </div>
       ) : (
@@ -145,26 +117,6 @@ function CourseDashboard({
           )}
         </div>
       )}
-
-      <div ref={panelRef} className="scroll-mt-24">
-        <AnimatePresence initial={false}>
-          {selectedCourse && (
-            <CoursePanel
-              key="selected-course"
-              course={selectedCourse}
-              onClose={onCloseCourse}
-              onJoin={() => setDialogOpen(true)}
-            />
-          )}
-        </AnimatePresence>
-      </div>
-
-      <WaitlistDialog
-        open={dialogOpen}
-        course={selectedCourse ?? null}
-        curriculumLabel={curriculumLabel}
-        onClose={() => setDialogOpen(false)}
-      />
     </>
   )
 }
